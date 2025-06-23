@@ -1,0 +1,100 @@
+Type ./fzmod or ./fzmod -h for the CLI help printout.
+
+### Usage 
+`[...]` means this setting is optional
+
+```bash
+# Compression (-z)
+./fzmod -t <type> -m <mode> -e <error-bound> -i <input_file> -l <dimensions> -z [--report]
+# Decompression (-x)
+./fzmod -i <compressed_input> -x [--compare <orig_data>] [--report]
+```
+***
+
+#### Basic Example
+_Assuming using CESM CLDHGH.f32 with dimensions 3600x1800_
+
+```bash
+# Compression
+./fzmod -t f32 -m rel -e 2e-4 -i CLDHGH.f32 -l 3600x1800 -z --report
+# Decompression
+./fzmod -i CLDHGH.f32.fzmod -x --compare CLDHGH.f32 --report
+```
+
+```bash
+# Example Output
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+FZMod GPU Compression Library Metrics
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+~~COMPRESSION~~
+Timing Metrics
+Preprocessing stage:     1.052001 ms     22.946633 Gib/s
+Prediction stage:        1.732525 ms     13.933352 Gib/s
+Histogram stage:         0.025771 ms     936.707214 Gib/s
+Encoding stage:          2.032184 ms     11.878788 Gib/s
+End-end compression:     5.171205 ms     4.668135 Gib/s
+File IO stage:           10.917255 ms    2.211168 Gib/s
+
+Compression Metrics
+Original size:           25920000 bytes
+Compressed size:         3449228 bytes
+Compression ratio:       7.514725
+Num outliers:            3224
+Data Length:             6480000
+Data Type:               fp32
+Original File Size:              24 MiB
+Total Footprint (Device):        100 MiB
+Total Footprint (Host):          53 MiB
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+FZMod GPU Compression Library Metrics
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+~~DECOMPRESSION~~
+Timing Metrics
+Decoding Stage:          0.675137 ms 35.755531 GiB/s
+Pred-Reversing Stage:    1.519332 ms 15.888483 GiB/s
+End-end decompression:   3.065253 ms 7.875331 GiB/s
+File IO time:            97.433968 ms 0.247756 GiB/s
+
+~~COMPARISON~~
+Data Original Min:               0.001636
+Data Original Max:               0.895646
+Data Original Range:             0.894011
+Data Original Mean:              0.228626
+Data Original Stddev:            0.156379
+
+Data Decompressed Min:           0.001788
+Data Decompressed Max:           0.895799
+Data Decompressed Range:         0.894011
+Data Decompressed Mean:          0.228626
+Data Decompressed Stddev:        0.156379
+
+Compression Ratio:               7.514725
+Bitrate:                         4.258306
+NRMSE:                           0.000115
+PSNR:                            78.750319
+coeff:                           1.000000
+
+Max Error Index:                 1378921
+Max Error Value:                 0.000179
+Max Abs Error:                   0.000000
+```
+
+### Full CLI Options
+
+| Option | Settings | Details |
+|--------|----------|---------|
+| -h --help
+| -v --version
+| -D --dump
+| -
+| -
+| -
+| -
+| -
+| -
+| -
+
