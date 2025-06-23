@@ -1,4 +1,4 @@
-Type ./fzmod or ./fzmod -h for the CLI help printout.
+Type `./fzmod` or `./fzmod -h` for the CLI help printout.
 
 ### Usage 
 `[...]` means this setting is optional
@@ -9,6 +9,17 @@ Type ./fzmod or ./fzmod -h for the CLI help printout.
 # Decompression (-x)
 ./fzmod -i <compressed_input> -x [--compare <orig_data>] [--report]
 ```
+
+To use compression use the `-z` option which requires:
+ - data type
+ - error mode and error bound
+ - input data filepath
+ - input data dimensions
+
+To use decompression use the `-x` option which requires:
+ - input compressed data
+ - to get data quality metrics, use `--compare` and provide the original data
+
 ***
 
 #### Basic Example
@@ -85,16 +96,47 @@ Max Abs Error:                   0.000000
 
 ### Full CLI Options
 
-| Option | Settings | Details |
-|--------|----------|---------|
-| -h --help
-| -v --version
-| -D --dump
-| -
-| -
-| -
-| -
-| -
-| -
-| -
+|          Option           |          Settings           |             Details               |
+|---------------------------|-----------------------------|-----------------------------------|
+| -h --help                 | N/A                         | printout                          |
+| -v --version              | N/A                         | printout                          |
+| -D --dump                 | N/A                         | dump quant/hist codes to file     |
+| -R --report               | N/A                         | report timing/comp details        |
+| -V --verbose              | N/A                         | print config                      |
+| -S --skip                 | write2disk                  | skip setting                      |
+| --compare --origin        | filename                    | compare w/ orig data              |
+| --stf                     | N/A                         | enable CUDASTF pipeline           |
+| -m --mode                 | rel/abs                     | error mode                        |
+| -e --eb --error-bound     | value                       | error bound for predictor         |
+| -p --pred --predictor     | lorenzo/lorenzo_zz/spline   | predictor selection               |
+| --hist --histogram        | generic/sparse              | histogram selection               |
+| -c1 --codec --codec1      | huffman/huffman_revisit/fzg | codec selection                   |
+| -c2 --codec2              | none/zstd/gzip              | optional secondary codec          |
+| -t --type                 | f32/f64                     | data type                         |
+| -r --radius               | value (default = 512)       | 1/2 number of quant/hist bins     |
+| -b --outlier-buffer-ratio | value (default = 0.2)       | ratio of len to reserve space for |
+| -i -input                 | filename                    | input file                        |
+| -l --len --xyz            | valxvalxval                 | dimensionality of input data      |
+| -z --zip --compress       | N/A                         | option to compress                |
+| -x --unzip --decompress   | N/A                         | option to decompress              |
+
+***
+
+### Compression Pipelines
+
+1. Default (Lorenzo -> Histogram -> Huffman -> None)
+```bash
+./fzmod -t f32 -m rel -e 1e-4 -i data.f32 -l 500x500 -z \
+    --pred lorenzo --hist sparse --codec huffman
+```
+2. Quality (Spline 3D -> Histogram -> Huffman -> None)
+```bash
+./fzmod -t f32 -m rel -e 1e-4 -i data.f32 -l 500x500 -z \
+    --pred spline --hist sparse --codec huffman
+```
+2. Speed (Lorenzo -> FZG -> None)
+```bash
+./fzmod -t f32 -m rel -e 1e-4 -i data.f32 -l 500x500 -z \
+    --pred lorenzo --codec fzg
+```
 
