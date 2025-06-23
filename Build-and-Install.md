@@ -1,5 +1,3 @@
-## Build and Install
-
 #### Basic CMake Build and Install
 ```bash
 git clone https://github.com/skyler-ruiter/FZModules.git FZMod
