@@ -15,6 +15,3 @@ make install
 - `-DBUILD_CUDASTF=<OFF/ON>` Build the CUDASTF pipeline 
 - `-DENABLE_COVERAGE=<OFF/ON>` Enable testing coverage (through googletest)
 - `-DUSE_SANITIZER=<Address/Thread/Undefined/Leak/Compute>` Build for use of the compute-sanitizer
-
-
-
