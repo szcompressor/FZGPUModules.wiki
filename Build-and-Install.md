@@ -15,3 +15,9 @@ make install
 - `-DBUILD_CUDASTF=<OFF/ON>` Build the CUDASTF pipeline 
 - `-DENABLE_COVERAGE=<OFF/ON>` Enable testing coverage (through googletest)
 - `-DUSE_SANITIZER=<Address/Thread/Undefined/Leak/Compute>` Build for use of the compute-sanitizer
+
+#### Notes on Dependencies
+- `cmake 3.24` (needed for `set(CMAKE_CUDA_ARCHITECTURES native) on line 19)` 
+  - if needed comment out this line and change cmake version in line 1 of `CMakeLists.txt`
+- CUDA Compute Capability 6.0 or greater (needed for double atomic operations)
+- C++ 17
