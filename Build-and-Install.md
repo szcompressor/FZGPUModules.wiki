@@ -18,6 +18,10 @@ make install
 
 #### Notes on Dependencies
 - `cmake 3.24` (needed for `set(CMAKE_CUDA_ARCHITECTURES native)` on line 19) 
-  - if needed comment out this line and change cmake version in line 1 of `CMakeLists.txt`
+  - if needed, comment out this line and change cmake version in line 1 of `CMakeLists.txt`
 - CUDA Compute Capability 6.0 or greater (needed for double atomic operations)
 - C++ 17
+
+- Example of modules loaded on IU's BigRed200 Supercomputer (07/16/2025):
+  - `PrgEnv-gnu/8.3.3` `gcc/12.2` `cudatoolkit/12.2`
+  - `cmake` installed locally due to the highest version being 3.21 
