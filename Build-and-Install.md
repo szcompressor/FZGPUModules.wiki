@@ -14,7 +14,8 @@ make install
 - `-DFZMOD_BUILD_EXAMPLES=<ON/OFF>` Optionally compile the example codes
 - `-DBUILD_CUDASTF=<OFF/ON>` Build the CUDASTF pipeline 
 - `-DENABLE_COVERAGE=<OFF/ON>` Enable testing coverage (through googletest)
-- `-DUSE_SANITIZER=<Address/Thread/Undefined/Leak/Compute>` Build for use of the compute-sanitizer
+- `-DUSE_SANITIZER=<Address/Thread/Undefined/Leak/Compute>` Build for use of the sanitizers 
+  - **WARNING** these often do not play well with CUDA code, it's suggested to instead use `compute-sanitizer`
 
 #### Notes on Dependencies
 - `cmake 3.24` (needed for `set(CMAKE_CUDA_ARCHITECTURES native)` on line 19) 
